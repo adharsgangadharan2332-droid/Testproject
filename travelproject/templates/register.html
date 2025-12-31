@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        
+    body {
+        background: lightcyan;
+        font-family: Arial, sans-serif;
+    }
+
+    form {
+        width: 320px;
+        margin: 50px auto;
+        padding: 25px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 0 10px gray;
+    }
+
+    h1 {
+        color: blue;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border-radius: 5px;
+        border: 1px solid lightgray;
+    }
+
+    input[type="submit"] {
+        background-color: deepskyblue;
+        color: white;
+        border: none;
+        margin-top: 20px;
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+        background-color: dodgerblue;
+    }
+</style>
+
+    </style>
+</head>
+<body>
+
+    <form action="{% url 'register' %}" method="post">
+    
+    <h1>Register Page</h1>
+     {% csrf_token %}
+    <label>Username</label>
+    <input type="text" name="username" id=""><br><br>
+
+    <label>First Name</label>
+    <input type="text" name="firstname" id=""><br><br>
+
+    <label>Last Name</label>
+    <input type="text" name="lastname" id=""><br><br>
+
+    <label>Email</label>
+    <input type="email" name="email" id=""><br><br>
+
+    <label>Password</label>
+    <input type="password" name="password" id=""><br><br>
+
+    <label>Confirm Password</label>
+    <input type="password" name="cpassword" id=""><br><br>
+
+    <input type="submit" name="" id="">
+
+
+{% for msg in messages %}
+<h2>{{msg}}</h2>
+{% endfor %}
+
+    </form>
+</body>
+</html>
